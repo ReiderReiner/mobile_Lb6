@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14161c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Рослини</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+  <header class="bar">
+    <div>
+      <div class="title">Рослини · daisy / sunflowers</div>
+      <div class="sub" id="status">Завантаження моделі…</div>
+    </div>
+    <button id="installBtn" class="chip" hidden>Встановити</button>
+  </header>
+
+  <main>
+    <!-- Камера -->
+    <section class="view active" id="view-camera">
+      <div class="cam">
+        <video id="video" playsinline muted></video>
+        <div class="guide"></div>
+        <div class="cam-msg" id="camMsg">Натисніть «Увімкнути камеру» і наведіть на квітку / листя</div>
+      </div>
+      <div class="answer" id="camAnswer"><span class="big">–</span><span class="meta">Модель бачить центральний квадрат кадру</span></div>
+      <div class="probs" id="camProbs"></div>
+      <div class="actions">
+        <canvas id="camPreview" class="mini" width="64" height="64"></canvas>
+        <button id="camStart" class="primary">Увімкнути камеру</button>
+        <button id="camShot" disabled>Знімок</button>
+        <label class="toggle"><input type="checkbox" id="camLive"> Живий режим</label>
+      </div>
+    </section>
+
+    <!-- Фото з галереї -->
+    <section class="view" id="view-photo">
+      <label class="photo-pick">
+        <input type="file" id="photoInput" accept="image/*" hidden>
+        📁 Вибрати фото з галереї
+      </label>
+      <img id="photoView" alt="">
+      <div class="answer" id="photoAnswer"><span class="big">–</span><span class="meta">Виберіть фото рослини</span></div>
+      <div class="probs" id="photoProbs"></div>
+      <div class="actions"><canvas id="photoPreview" class="mini" width="64" height="64"></canvas></div>
+    </section>
+
+    <!-- Швидкодія -->
+    <section class="view" id="view-bench">
+      <h2>Тест швидкодії на цьому пристрої</h2>
+      <div class="kv" id="deviceInfo"></div>
+      <div class="actions">
+        <button id="benchBtn" class="primary">Запустити (500 інференсів)</button>
+        <button id="shareBtn" disabled>Поділитися</button>
+      </div>
+      <div class="kv" id="benchOut"></div>
+      <h2>Історія</h2>
+      <div id="history" class="history"></div>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button data-view="view-camera" class="on">📷<span>Камера</span></button>
+    <button data-view="view-photo">🖼️<span>Фото</span></button>
+    <button data-view="view-bench">⏱️<span>Швидкодія</span></button>
+  </nav>
+
+  <script src="js/image-preprocess.js"></script>
+  <script src="js/ei-classifier.js"></script>
+  <script src="js/mobile.js"></script>
+</body>
+</html>

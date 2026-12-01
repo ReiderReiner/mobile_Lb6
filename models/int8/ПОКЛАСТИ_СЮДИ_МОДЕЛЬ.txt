@@ -1,0 +1,1 @@
+Сюди розпакуйте експорт Edge Impulse → Deployment → WebAssembly (Quantized int8)
